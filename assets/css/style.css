@@ -164,8 +164,8 @@ main {
 }
 
 #mapa {
-    flex: 1;         
-    min-height: 0;    
+    flex: 1;
+    min-height: 0;
     width: 100%;
     border: black solid;
     box-sizing: border-box;
@@ -242,19 +242,41 @@ main {
     flex-direction: column;
 }
 
-/* Retângulo invisível ao lado do mapa: mesma altura do mapa (top: 0 / bottom: 0).
-   Por ser absoluto, não altera o tamanho nem a posição do mapa, e rola junto
-   com a página. Se houver muitos pontos, a rolagem fica só dentro dele. */
+/* Coluna ao lado do mapa, com a mesma altura dele (top: 0 / bottom: 0).
+   Por ser absoluta, não altera o tamanho nem a posição do mapa, e rola junto
+   com a página. O contador fica fixo no topo e só a lista de cartões rola. */
 #pontos-cadastrados {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(100% + 18px + 1rem); 
+    left: calc(100% + 18px + 1rem);
     width: min(20vw, 340px);
-    overflow-y: auto;
-    scrollbar-width: thin;
+    display: flex;
+    flex-direction: column;
     color: white;
-    text-shadow: 0 0 4px black;    
+}
+
+#contador-pontos {
+    flex: 0 0 auto;
+    margin: 0 6px 10px 2px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: white;
+    border: .1rem solid green;
+    font-size: .9rem;
+    font-weight: 500;
+    color: black;
+}
+
+#lista-pontos {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 6px 4px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #2E6F40 transparent;
+    font-size: .9rem;
+    text-shadow: 0 0 4px black;
 }
 
 /* Telas estreitas: sem espaço lateral, a lista vai passar para baixo do mapa. */
@@ -263,31 +285,220 @@ main {
         position: static;
         flex: 0 0 auto;
         width: auto;
-        max-height: 25vh;
+        max-height: 40vh;
         margin-top: 1rem;
+        color: black;
+    }
+
+    #lista-pontos {
+        text-shadow: none;
     }
 }
 
-#pontos-cadastrados .ponto-item {
-    text-shadow: none;               /* a sombra do contêiner é só para as mensagens de aviso */
-    padding: 12px 16px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #222;
+/* Cartão de cada ponto: preto translúcido com borda verde, como os títulos do site. */
+#lista-pontos .ponto-item {
+    text-shadow: none;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: white;
+    border: .1rem solid green;
+    color: black;
     cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-#pontos-cadastrados .ponto-item:hover {
-    background: #fff;
+#lista-pontos .ponto-item:hover {
+    transform: scale(1.02);
+    border-color: #4fc46a;
 }
 
-#pontos-cadastrados .ponto-item h3 {
-    margin: 0 0 4px;
-    font-size: 1rem;
+#lista-pontos .ponto-item.editando {
+    cursor: default;
 }
 
-#pontos-cadastrados .ponto-item p {
+#lista-pontos .ponto-item.editando:hover {
+    transform: none;
+}
+
+#lista-pontos .ponto-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#lista-pontos .ponto-textos {
+    min-width: 0;
+}
+
+#lista-pontos .ponto-item h3 {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: black;
+    overflow-wrap: anywhere;
+}
+
+#lista-pontos .ponto-descricao {
+    margin: 4px 0 0;
+    font-size: .82rem;
+    line-height: 1.5;
+    color: black;
+    overflow-wrap: anywhere;
+}
+
+#lista-pontos .ponto-coordenadas {
+    margin: 8px 0 0;
+    font-size: .72rem;
+    color: black;
+}
+
+/* Botões de lápis e lixeira */
+#lista-pontos .ponto-botoes {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    margin: -4px -6px 0 0;
+}
+
+#lista-pontos .btn-icone {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: black;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#lista-pontos .btn-editar:hover {
+    background: rgba(0, 128, 0, 0.15);
+}
+
+#lista-pontos .btn-excluir:hover {
+    background: rgba(229, 72, 77, 0.2);
+}
+
+/* Confirmação de exclusão */
+#lista-pontos .ponto-confirmacao {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: .1rem solid rgba(0, 0, 0, 0.15);
+    font-size: .82rem;
+}
+
+#lista-pontos .ponto-confirmacao p {
+    margin: 0;
+}
+
+/* Edição dentro do cartão */
+#lista-pontos .ponto-item input,
+#lista-pontos .ponto-item textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    background: white;
+    border: .1rem solid green;
+    border-radius: 8px;
+    color: black;
+    font-family: inherit;
+    font-size: .9rem;
+}
+
+#lista-pontos .ponto-item textarea {
+    margin-top: 6px;
+    min-height: 70px;
+    resize: vertical;
+}
+
+#lista-pontos .ponto-item input:focus,
+#lista-pontos .ponto-item textarea:focus {
+    outline: none;
+    border-color: #2E6F40;
+    box-shadow: 0 0 0 2px rgba(0, 128, 0, 0.25);
+}
+
+#lista-pontos .ponto-erro {
+    margin: 4px 0 0;
+    font-size: .78rem;
+    color: #b3261e;
+}
+
+#lista-pontos .ponto-erro:empty {
+    display: none;
+}
+
+#lista-pontos .ponto-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#lista-pontos .ponto-acoes button {
+    padding: .3rem 1rem;
+    border-radius: 14px;
+    border: none;
+    font-family: inherit;
+    font-size: .82rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#lista-pontos .ponto-acoes button:active {
+    transform: scale(0.97);
+}
+
+#lista-pontos .ponto-acoes button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#lista-pontos .btn-principal {
+    background: green;
+}
+
+#lista-pontos .btn-principal:hover:not(:disabled) {
+    background: #2E6F40;
+}
+
+#lista-pontos .btn-secundario {
+    background: white !important;
+    color: black !important;
+    border: .1rem solid black !important;
+}
+
+#lista-pontos .btn-secundario:hover:not(:disabled) {
+    border-color: green !important;
+    background: #eef6ef !important;
+}
+
+#lista-pontos .btn-perigo {
+    background: #b3261e;
+}
+
+#lista-pontos .btn-perigo:hover:not(:disabled) {
+    background: #8f1d17;
+}
+
+/* Mensagem de lista vazia */
+#lista-pontos .lista-vazia {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: white;
+    border: .1rem solid green;
+    color: black;
+    font-size: .85rem;
+    line-height: 1.5;
+    text-shadow: none;
 }
