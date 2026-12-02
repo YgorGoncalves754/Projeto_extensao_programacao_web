@@ -97,26 +97,27 @@ main {
     #botaoComecar:hover{
         transform: scale(1.1);
     }
+}
+
+#containerSobre {
+    display: flex;
+    flex-direction: row;
+    height: 25rem;
+    margin-bottom: 70rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: .2rem solid green;
+    padding: 1rem;
+    border-radius: .8rem;
 
     h3 {
-        color: white;
-        margin-bottom: 80rem;
-        font-size: 1.6rem;
-        background-color: rgba(0, 0, 0, 0.6);
-        border: .2rem solid green;
-        padding: .4rem;
-        border-radius: .8rem;
-        transition: transform 0.25s ease;
-        margin-bottom: 5rem;
+    color: white;
+    font-size: 1.6rem;
+    transition: 0.5s ease;
+    margin-right: .5rem;
     }
 
     h3:hover {
-        transform: scale(1.05);
-        transform-origin: center center;
-    }
-
-    #rioDoSul {
-        width: 40rem;
+        color: lightgreen;
     }
 }
 
