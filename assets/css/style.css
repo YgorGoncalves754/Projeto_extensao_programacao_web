@@ -11,50 +11,6 @@ body {
     scrollbar-gutter: stable both-edges;
 }
 
-#navegacao {
-    background-color: black;
-    color: white;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    font-size: 1.4rem;
-    height: 4rem;
-    padding-left: .6rem;
-}
-
-#navegacao a {
-    text-decoration: none;
-    color: white;
-
-    &:hover {
-        color: green;
-    }
-}
-
-#espaco {
-    width: 10%;
-    text-align: center;
-}
-
-#lista_navegacao {
-    list-style-type: none;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    gap: 2rem;
-    width: 80%;
-}
-
-#entrar {
-    list-style-type: none;
-    width: 10%;
-    text-align: center;
-}
-
 #nomeSite {
     margin-top: 8rem;
     color: green !important;

@@ -7,6 +7,7 @@ $host = 'localhost';
 $port = '5432';
 $dbname = 'turismo';
 
+
 function erro_conexao($mensagem) {
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['sucesso' => false, 'mensagem' => $mensagem]);
