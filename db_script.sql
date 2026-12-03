@@ -22,12 +22,13 @@ CREATE TABLE tb_pontos_turisticos (
 );
 
 CREATE TABLE tb_fotos (
-    id_foto BIGINT GENERATED ALWAYS AS IDENTITY,
-    nome_arquivo VARCHAR(255) NOT NULL,
+    id_foto         BIGINT GENERATED ALWAYS AS IDENTITY,
+    nome_arquivo    VARCHAR(255) NOT NULL,
     caminho_arquivo VARCHAR(500) NOT NULL,
-    dt_criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    dt_criacao      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT pk_fotos PRIMARY KEY (id_foto)
+    CONSTRAINT pk_fotos
+        PRIMARY KEY (id_foto)
 );
 
 INSERT INTO tb_pontos_turisticos (nome_ponto, descricao_ponto, latitude, longitude)
